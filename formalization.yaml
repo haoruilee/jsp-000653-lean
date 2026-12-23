@@ -1,45 +1,54 @@
-version: "v0.4"
+version: v0.4
 project:
   name: "JSP-000653: Erdős Problem #795 (Sharp Bounds for Sets with Distinct Subset Products)"
-  description: >-
-    Complete pure-Mathlib Lean 4 (v4.36.0) clean-room formalization of Erdős
-    Problem #795 (Raghavan 2025/2026): if g(N) is the maximum size of a subset
-    A ⊆ {1, ..., N} whose subset products are all distinct, then
-    |g(N) - (π(N) + π(⌊√N⌋))| ≤ C · N^(5/12), implying
-    g(N) = π(N) + π(⌊√N⌋) + o(√N / log N) and
-    g(N) = π(N) + π(⌊√N⌋) + o(π(⌊√N⌋)). Proved via the prime factorization
-    graph, short even/odd circuit removal using small-prime valuation bounds,
-    and a breadth-first search girth-density estimate.
+  description: "Complete, clean-room, pure-Mathlib Lean 4 (v4.36.0) formalization of Erdős Problem #795 (Raghavan 2025, arXiv:2501.02695v2): if g(N) is the maximum size of a subset A ⊆ {1, ..., N} whose subset products are all distinct, then |g(N) - (π(N) + π(⌊√N⌋))| ≤ C · N^(5/12), implying g(N) = π(N) + π(⌊√N⌋) + o(√N / log N) and g(N) = π(N) + π(⌊√N⌋) + o(π(⌊√N⌋)). Also proves Theorem 2.5 (upper bound with |Psq A|) and Theorem 1.5 (squarefree upper bound)."
   authors:
-    - "Haorui Lee"
-  license: "Apache-2.0"
+  - haoruilee
   responsible_maintainers:
-    - "Haorui Lee"
+  - haoruilee
+  license: Apache-2.0
 classification:
   arxiv:
-    - "2501.02695"
+  - math.NT
+  - math.CO
   msc2020:
-    - "11B75"
-    - "11N25"
-    - "05C38"
+  - 11B75
+  - 11N25
+  - 05C38
+  - 68V20
 sources:
-  - title: "Sharp Bounds for Sets with Distinct Subset Products"
-    authors:
-      - "Rushil Raghavan"
-    year: 2026
-    venue: "arXiv:2501.02695v2 (Acta Math. Hungar.)"
-    url: "https://arxiv.org/abs/2501.02695"
-    type: "paper"
-    relationship: "proof_basis"
-    note: "Clean-room pure-Mathlib proof of Theorem 1.3, Example 1.1, Question 1.2, and Erdős Problem '#795', together with Theorem 1.5 and the squarefree bound Theorem 1.6."
-  - title: "Erdős Problem #795"
-    url: "https://www.erdosproblems.com/795"
-    type: "web discussion"
-    relationship: "statement_source"
-    note: "Canonical problem statement for Erdős Problem '#795' (FormalConjectures/ErdosProblems/795.lean is not yet present upstream)."
+- title: "Sharp Bounds for Sets with Distinct Subset Products"
+  authors:
+  - Rushil Raghavan
+  type: paper
+  location: "https://arxiv.org/abs/2501.02695"
+  relationship: formalizes
+  note: "arXiv:2501.02695v2 (Acta Math. Hungar., 2025/2026); clean-room pure-Mathlib proof of Example 1.1, Question 1.2, Theorem 1.3, Theorem 1.5 (squarefree upper bound, formalized as Erdos795.raghavan_squarefree), Theorem 2.5 (general upper bound with |Psq A|, formalized as Erdos795.raghavan_theorem_1_5), and Erdős Problem '#795'."
+- title: "Erdős Problem #795"
+  type: web_resource
+  location: "https://www.erdosproblems.com/795"
+  relationship: uses
+  note: "Canonical problem statement for Erdős Problem '#795' (FormalConjectures/ErdosProblems/795.lean is not yet present upstream)."
+status:
+  scope: "Complete unconditional pure-Mathlib proof of Erdos795.erdos_795, Erdos795.raghavan_theorem_1_3, Erdos795.raghavan_question_1_2, plus internal Erdos795.raghavan_theorem_1_5 (Theorem 2.5 in arXiv:2501.02695v2), Erdos795.raghavan_squarefree (Theorem 1.5 in arXiv:2501.02695v2), and JSP000653Audit.erdos_795_upper_bound."
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos795.erdos_795
+  - Erdos795.raghavan_theorem_1_3
+  - Erdos795.raghavan_question_1_2
+  - Erdos795.raghavan_theorem_1_5
+  - Erdos795.raghavan_squarefree
+  - JSP000653Audit.erdos_795_upper_bound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - "manual"
-    - "llm-assisted"
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: "Directed, reviewed, and verified by @haoruilee; clean-room pure-Mathlib v4.36.0 proof with zero sorry, zero custom axioms, and zero native_decide."
 review:
-  status: "self-checked"
+  status: "Pre-submission verification complete; independent maintainer review pending."

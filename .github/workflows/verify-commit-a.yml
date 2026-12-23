@@ -1,0 +1,84 @@
+name: "Verify Proof Commit A (2af62b91012a)"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-commit-a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: "Checkout immutable Proof Commit A (2af62b91012a3f9f1822b9d8d11a0c749f475e09)"
+        uses: actions/checkout@v4
+        with:
+          ref: 2af62b91012a3f9f1822b9d8d11a0c749f475e09
+
+      - name: "Verify exact Commit A SHA"
+        run: |
+          test "$(git rev-parse HEAD)" = "2af62b91012a3f9f1822b9d8d11a0c749f475e09"
+          git status --short
+
+      - name: "Install elan and pinned Lean toolchain"
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: "Hydrate Mathlib cache and build targets"
+        run: |
+          lake exe cache get
+          lake build JSP000653 Solution Challenge verification.SemanticBridge
+
+      - name: "Run --trust=0 -DwarningAsError=true on all 9 non-Challenge .lean files"
+        run: |
+          for f in \
+            JSP000653/Defs.lean \
+            JSP000653/Chebyshev.lean \
+            JSP000653/SmallPrimes.lean \
+            JSP000653/GraphGirth.lean \
+            JSP000653/CycleRemoval.lean \
+            JSP000653/Main.lean \
+            JSP000653.lean \
+            Solution.lean \
+            verification/SemanticBridge.lean; do
+            echo "=== --trust=0 check: $f ==="
+            lake env lean --trust=0 -DwarningAsError=true "$f"
+          done
+
+      - name: "Run per-leaf leanchecker on all 8 non-Challenge leaf modules"
+        run: |
+          for m in \
+            JSP000653.Defs \
+            JSP000653.Chebyshev \
+            JSP000653.SmallPrimes \
+            JSP000653.GraphGirth \
+            JSP000653.CycleRemoval \
+            JSP000653.Main \
+            verification.SemanticBridge \
+            Solution; do
+            echo "=== leanchecker: $m ==="
+            lake env leanchecker "$m"
+          done
+
+      - name: "Verify '#print axioms' strictly standard on all 6 targets"
+        run: |
+          OUT=$(lake env lean --trust=0 --stdin <<'EOF'
+          import Solution
+          import verification.SemanticBridge
+          #print axioms Erdos795.erdos_795
+          #print axioms Erdos795.raghavan_theorem_1_3
+          #print axioms Erdos795.raghavan_question_1_2
+          #print axioms Erdos795.raghavan_theorem_1_5
+          #print axioms Erdos795.raghavan_squarefree
+          #print axioms JSP000653Audit.erdos_795_upper_bound
+          EOF
+          )
+          echo "$OUT"
+          echo "$OUT" | grep -Fx "'Erdos795.erdos_795' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          echo "$OUT" | grep -Fx "'Erdos795.raghavan_theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          echo "$OUT" | grep -Fx "'Erdos795.raghavan_question_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          echo "$OUT" | grep -Fx "'Erdos795.raghavan_theorem_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          echo "$OUT" | grep -Fx "'Erdos795.raghavan_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          echo "$OUT" | grep -Fx "'JSP000653Audit.erdos_795_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
