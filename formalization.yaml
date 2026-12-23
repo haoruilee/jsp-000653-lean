@@ -1,0 +1,45 @@
+version: "v0.4"
+project:
+  name: "JSP-000653: Erdős Problem #795 (Sharp Bounds for Sets with Distinct Subset Products)"
+  description: >-
+    Complete pure-Mathlib Lean 4 (v4.36.0) clean-room formalization of Erdős
+    Problem #795 (Raghavan 2025/2026): if g(N) is the maximum size of a subset
+    A ⊆ {1, ..., N} whose subset products are all distinct, then
+    |g(N) - (π(N) + π(⌊√N⌋))| ≤ C · N^(5/12), implying
+    g(N) = π(N) + π(⌊√N⌋) + o(√N / log N) and
+    g(N) = π(N) + π(⌊√N⌋) + o(π(⌊√N⌋)). Proved via the prime factorization
+    graph, short even/odd circuit removal using small-prime valuation bounds,
+    and a breadth-first search girth-density estimate.
+  authors:
+    - "Haorui Lee"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Haorui Lee"
+classification:
+  arxiv:
+    - "2501.02695"
+  msc2020:
+    - "11B75"
+    - "11N25"
+    - "05C38"
+sources:
+  - title: "Sharp Bounds for Sets with Distinct Subset Products"
+    authors:
+      - "Rushil Raghavan"
+    year: 2026
+    venue: "arXiv:2501.02695v2 (Acta Math. Hungar.)"
+    url: "https://arxiv.org/abs/2501.02695"
+    type: "paper"
+    relationship: "proof_basis"
+    note: "Clean-room pure-Mathlib proof of Theorem 1.3, Example 1.1, Question 1.2, and Erdős Problem '#795', together with Theorem 1.5 and the squarefree bound Theorem 1.6."
+  - title: "Erdős Problem #795"
+    url: "https://www.erdosproblems.com/795"
+    type: "web discussion"
+    relationship: "statement_source"
+    note: "Canonical problem statement for Erdős Problem '#795' (FormalConjectures/ErdosProblems/795.lean is not yet present upstream)."
+automation:
+  methods:
+    - "manual"
+    - "llm-assisted"
+review:
+  status: "self-checked"
